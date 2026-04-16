@@ -1,0 +1,10 @@
+{
+  "name": "pocketprint",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "micro": "^9.4.1",
+    "stripe": "^14.0.0"
+  }
+}

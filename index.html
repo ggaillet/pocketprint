@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketPrint — Mini Imprimante Thermique Sans Encre | Livraison Belgique</title>
+  <meta name="description" content="L'imprimante de poche Bluetooth qui imprime en 3 secondes, sans encre. Parfaite pour tes révisions, tes stickers et tes notes. Livraison rapide en Belgique. €49,99">
+  <meta name="keywords" content="mini imprimante thermique, imprimante bluetooth étudiants, imprimante sans encre belgique, imprimante stickers, blocus révisions">
+  <meta property="og:title" content="PocketPrint — L'imprimante de poche pour les vrais révisions">
+  <meta property="og:description" content="Sans encre. Sans câble. Juste toi, ton téléphone, et tes notes imprimées en 3 secondes.">
+  <meta property="og:type" content="product">
+  <link rel="canonical" href="https://pocketprint.be">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #F7F4EE;
+      --cream-dark: #EDEAE2;
+      --ink: #1C1B18;
+      --ink-light: #4A4840;
+      --ink-muted: #8A8880;
+      --green: #2A6049;
+      --green-light: #EAF3EE;
+      --green-mid: #A8D4BF;
+      --yellow: #F2C13D;
+      --yellow-light: #FDF5DC;
+      --white: #FFFFFF;
+      --radius: 14px;
+      --radius-lg: 22px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 5%;
+      background: rgba(247, 244, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28,27,24,0.08);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span { color: var(--green); }
+
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-link:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 5% 80px 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--yellow-light);
+      border: 1px solid rgba(242,193,61,0.4);
+      color: #7A5800;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--ink-light);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      font-weight: 300;
+      max-width: 420px;
+    }
+
+    .hero-price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .price-main {
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .price-old {
+      font-size: 20px;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .price-badge {
+      background: var(--yellow);
+      color: #5A3E00;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-actions { display: flex; flex-direction: column; gap: 12px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(42,96,73,0.3);
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(42,96,73,0.38);
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-arrow {
+      font-size: 18px;
+      transition: transform .2s;
+    }
+    .btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .pill-dot {
+      width: 5px; height: 5px;
+      background: var(--green-mid);
+      border-radius: 50%;
+    }
+
+    /* ── HERO RIGHT (Product Visual) ── */
+    .hero-right {
+      height: 100vh;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 40%, rgba(168,212,191,0.3) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(242,193,61,0.15) 0%, transparent 50%);
+    }
+
+    /* CSS Product Illustration */
+    .product-scene {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .printer-wrap {
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .printer-body {
+      width: 140px;
+      height: 80px;
+      background: linear-gradient(145deg, #ffffff, #f0eeea);
+      border-radius: 20px;
+      box-shadow:
+        0 20px 60px rgba(28,27,24,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .printer-slot {
+      width: 90px;
+      height: 5px;
+      background: rgba(28,27,24,0.12);
+      border-radius: 3px;
+    }
+
+    .printer-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(42,96,73,0.5);
+      animation: blink 2.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 1; }
+      90% { opacity: 0.3; }
+    }
+
+    .printer-logo {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 1px;
+    }
+
+    /* Paper coming out animation */
+    .paper-strip {
+      width: 90px;
+      background: #fff;
+      border-radius: 0 0 4px 4px;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .paper-strip.p1 {
+      height: 50px;
+      animation: print1 4s ease-in-out infinite;
+    }
+    .paper-strip.p2 {
+      height: 40px;
+      animation: print1 4s 0.3s ease-in-out infinite;
+    }
+
+    @keyframes print1 {
+      0% { height: 0; opacity: 0; }
+      20% { height: 50px; opacity: 1; }
+      80% { height: 50px; opacity: 1; }
+      100% { height: 50px; opacity: 0; }
+    }
+
+    .paper-content {
+      padding: 6px 8px;
+      font-size: 7px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.4;
+    }
+
+    .paper-line {
+      height: 1px;
+      background: rgba(28,27,24,0.1);
+      margin: 3px 0;
+      border-radius: 1px;
+    }
+
+    .paper-line.short { width: 60%; }
+    .paper-line.shorter { width: 40%; }
+
+    /* Floating stickers around printer */
+    .sticker {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      animation: stickerFloat 5s ease-in-out infinite;
+    }
+
+    .sticker-1 {
+      top: -40px; right: -60px;
+      background: var(--yellow-light);
+      border: 1.5px solid rgba(242,193,61,0.5);
+      color: #7A5800;
+      animation-delay: 0s;
+    }
+
+    .sticker-2 {
+      bottom: 20px; right: -70px;
+      background: var(--green-light);
+      border: 1.5px solid rgba(168,212,191,0.6);
+      color: #2A6049;
+      animation-delay: 1.5s;
+    }
+
+    .sticker-3 {
+      top: 20px; left: -80px;
+      background: #FDE8F0;
+      border: 1.5px solid rgba(255,150,180,0.4);
+      color: #8B2045;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* Phone below printer */
+    .phone-mini {
+      width: 56px;
+      height: 100px;
+      background: #1C1B18;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(28,27,24,0.3);
+      position: absolute;
+      bottom: -130px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .phone-screen {
+      width: 44px;
+      height: 76px;
+      background: linear-gradient(180deg, #2A6049 0%, #1D4535 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-icon {
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+    }
+
+    .wifi-arc {
+      position: absolute;
+      top: -20px;
+      right: -30px;
+      font-size: 22px;
+      color: var(--green);
+      opacity: 0.6;
+      animation: wifiPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes wifiPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--ink);
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .trust-item strong { color: #fff; }
+
+    .trust-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ── SECTIONS COMMUNES ── */
+    section { padding: 88px 5%; }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    h2 em { font-style: italic; color: var(--green); }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--ink-light);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 520px;
+    }
+
+    /* ── FEATURES ── */
+    .features { background: var(--white); }
+
+    .features-header { text-align: center; margin-bottom: 60px; }
+    .features-header .section-sub { margin: 0 auto; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feat-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s;
+    }
+
+    .feat-card:hover { transform: translateY(-4px); }
+
+    .feat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+    }
+
+    .feat-card.f1::before { background: linear-gradient(90deg, var(--green), var(--green-mid)); }
+    .feat-card.f2::before { background: linear-gradient(90deg, var(--yellow), #F5A623); }
+    .feat-card.f3::before { background: linear-gradient(90deg, #F48FB1, #E91E8C); }
+
+    .feat-icon {
+      font-size: 32px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .feat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .feat-desc {
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.65;
+    }
+
+    .feat-stat {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(28,27,24,0.08);
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .feat-stat strong {
+      color: var(--ink);
+      font-size: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--green); color: #fff; }
+
+    .how h2 { color: #fff; }
+    .how em { color: var(--green-mid); }
+    .how .section-sub { color: rgba(255,255,255,0.7); }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 56px;
+      max-width: 1000px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.1);
+      line-height: 1;
+      margin-bottom: -20px;
+    }
+
+    .step-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    /* ── USE CASES ── */
+    .uses { background: var(--cream); }
+
+    .uses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+      max-width: 900px;
+    }
+
+    .use-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: box-shadow .2s;
+    }
+
+    .use-card:hover { box-shadow: 0 4px 24px rgba(28,27,24,0.08); }
+
+    .use-emoji { font-size: 28px; flex-shrink: 0; }
+
+    .use-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .use-desc {
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--white); }
+
+    .reviews-header { margin-bottom: 48px; }
+
+    .stars-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stars { color: var(--yellow); font-size: 20px; letter-spacing: 2px; }
+    .rating-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .rating-count { font-size: 13px; color: var(--ink-muted); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .review-stars { color: var(--yellow); font-size: 14px; margin-bottom: 10px; }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .review-meta { font-size: 11px; color: var(--ink-muted); }
+
+    /* ── PRODUCT SPECS ── */
+    .specs { background: var(--cream-dark); }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      max-width: 900px;
+      margin-top: 48px;
+    }
+
+    .spec-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(28,27,24,0.08);
+      font-size: 14px;
+    }
+
+    .spec-key { color: var(--ink-muted); font-weight: 500; }
+    .spec-val { font-weight: 600; color: var(--ink); }
+
+    .box-contents { }
+
+    .box-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .box-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-light);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(28,27,24,0.06);
+    }
+
+    .box-check {
+      width: 20px;
+      height: 20px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--white); }
+
+    .faq-header { margin-bottom: 48px; }
+
+    .faq-list { max-width: 720px; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(28,27,24,0.1);
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      gap: 16px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .faq-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      transition: transform .25s;
+      color: var(--ink);
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); background: var(--green-light); color: var(--green); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease;
+      font-size: 14px;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    .faq-a-inner { padding: 0 0 20px; }
+
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: var(--cream-dark);
+      text-align: center;
+      padding: 100px 5%;
+    }
+
+    .cta-final h2 { margin: 0 auto 20px; max-width: 600px; }
+    .cta-final .section-sub { margin: 0 auto 40px; text-align: center; }
+
+    .cta-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cta-price-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-light);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 48px 5%;
+      font-size: 13px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand .logo { color: #fff; font-size: 20px; }
+    .footer-brand p { margin-top: 8px; max-width: 220px; line-height: 1.6; }
+
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-link { color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
+    .footer-link:hover { color: #fff; }
+
+    .footer-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legal-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legal-badge {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── STICKY ADD TO CART ── */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 99;
+      background: rgba(28,27,24,0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transform: translateY(100%);
+      transition: transform .3s ease;
+    }
+
+    .sticky-bar.visible { transform: translateY(0); }
+
+    .sticky-info { display: flex; align-items: center; gap: 16px; }
+    .sticky-name { color: #fff; font-weight: 600; font-size: 14px; }
+    .sticky-price { color: var(--green-mid); font-weight: 700; font-size: 16px; }
+
+    .btn-sticky {
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-sticky:hover { opacity: 0.88; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-right {
+        height: 60vw;
+        min-height: 300px;
+      }
+
+      .hero-left { padding: 60px 6% 40px; }
+
+      .features-grid,
+      .how-grid,
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      .uses-grid,
+      .specs-grid { grid-template-columns: 1fr; }
+
+      .trust-bar { gap: 16px; }
+      .trust-sep { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-link { display: none; }
+      .trust-item:nth-child(n+3) { display: none; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">Pocket<span>Print</span></a>
+  <div class="nav-right">
+    <a href="#pourquoi" class="nav-link">Pourquoi ?</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <a href="#commander" class="nav-cta">Commander →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Nouveau · Livraison Belgique</div>
+    <h1>Imprime.<br><em>Colle.</em><br>Révise.</h1>
+    <p class="hero-sub">La mini imprimante Bluetooth sans encre qui transforme ton téléphone en machine à notes. En 3 secondes. Sans câble.</p>
+
+    <div class="hero-price-block">
+      <span class="price-main">€49,99</span>
+      <span class="price-old">€69,99</span>
+      <span class="price-badge">−29%</span>
+    </div>
+
+    <div class="hero-actions" id="commander">
+      <a href="#" class="btn-primary" id="btn-checkout" onclick="handleCheckout(event)">
+        Commander maintenant
+        <span class="btn-arrow">→</span>
+      </a>
+      <div class="trust-pills">
+        <span class="pill"><span class="pill-dot"></span> Livraison 7–10j en Belgique</span>
+        <span class="pill"><span class="pill-dot"></span> Paiement sécurisé Stripe</span>
+        <span class="pill"><span class="pill-dot"></span> Satisfait ou remboursé 30j</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="product-scene">
+      <div class="printer-wrap">
+        <div class="printer-body">
+          <div class="printer-slot"></div>
+          <div class="printer-btn"></div>
+          <div class="printer-logo">PP</div>
+
+          <div class="paper-strip p1">
+            <div class="paper-content">
+              <div style="font-weight:700;font-size:8px;margin-bottom:3px">📌 Chapitre 3 — Résumé</div>
+              <div class="paper-line"></div>
+              <div class="paper-line short"></div>
+              <div class="paper-line shorter"></div>
+              <div class="paper-line short"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticker sticker-1">🌿 Sans encre</div>
+        <div class="sticker sticker-2">✓ Bluetooth</div>
+        <div class="sticker sticker-3">🎓 Blocus ready</div>
+      </div>
+
+      <div style="position:relative;margin-top:20px">
+        <div class="phone-mini">
+          <div class="phone-screen">
+            <span class="phone-icon">📱</span>
+          </div>
+        </div>
+        <span class="wifi-arc">〜</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">⭐ <strong>4.8/5</strong>&nbsp;note moyenne</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">📦 <strong>Livraison rapide</strong>&nbsp;Belgique</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">🔒 <strong>Paiement SSL</strong>&nbsp;sécurisé</div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">🔄 <strong>30 jours</strong>&nbsp;pour changer d'avis</div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="pourquoi">
+  <div class="features-header reveal">
+    <div class="section-tag">Pourquoi PocketPrint ?</div>
+    <h2>Stop aux screenshots<br><em>qui finissent dans l'oubli.</em></h2>
+    <p class="section-sub">Fini les photos perdues dans ta galerie que tu retrouves jamais. PocketPrint imprime tes fiches, stickers et mémos directement depuis ton téléphone.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card f1 reveal">
+      <span class="feat-icon">🌿</span>
+      <div class="feat-title">Zéro encre, zéro recharge</div>
+      <p class="feat-desc">La technologie thermique imprime sans cartouche. Tu rachètes juste le papier quand tu en manques — livré en 2 clics.</p>
+      <div class="feat-stat"><strong>0€</strong> d'encre à vie</div>
+    </div>
+    <div class="feat-card f2 reveal" style="transition-delay:.1s">
+      <span class="feat-icon">⚡</span>
+      <div class="feat-title">3 secondes, c'est imprimé</div>
+      <p class="feat-desc">Bluetooth → App → Imprimer. Tes fiches de révision, tes listes de courses, tes stickers. Sans attendre. Sans PC.</p>
+      <div class="feat-stat"><strong>10mm/s</strong> vitesse d'impression</div>
+    </div>
+    <div class="feat-card f3 reveal" style="transition-delay:.2s">
+      <span class="feat-icon">🎨</span>
+      <div class="feat-title">Stickers, notes, photos</div>
+      <p class="feat-desc">L'appli gratuite (iOS + Android) te laisse tout imprimer : textes, codes QR, listes, schémas, photos en N&B.</p>
+      <div class="feat-stat"><strong>200 dpi</strong> résolution nette</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-tag" style="color:var(--green-mid)">Comment ça marche</div>
+  <h2>Simple comme<br><em>un post-it.</em></h2>
+  <p class="section-sub">Pas besoin de driver, pas de WiFi. Juste Bluetooth.</p>
+
+  <div class="how-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📲</div>
+      <div class="step-title">Télécharge l'appli</div>
+      <p class="step-desc">Installe l'appli gratuite PeriPage (iOS et Android). Compatible iPhone, Samsung, Xiaomi — tous les smartphones.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.12s">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔗</div>
+      <div class="step-title">Connecte en Bluetooth</div>
+      <p class="step-desc">Allume PocketPrint, sélectionne-le dans l'appli. Appairage en 5 secondes. Aucune configuration.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:.24s">
+      <div class="step-num">03</div>
+      <div class="step-icon">🖨️</div>
+      <div class="step-title">Imprime ce que tu veux</div>
+      <p class="step-desc">Note de cours, check-list, sticker, QR code, photo. Appuie sur "Imprimer". Résultat en 3 secondes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="uses">
+  <div class="section-tag">Pour qui ?</div>
+  <h2>Fait pour toi,<br><em>quelle que soit ta vie.</em></h2>
+
+  <div class="uses-grid">
+    <div class="use-card reveal">
+      <div class="use-emoji">🎓</div>
+      <div>
+        <div class="use-title">Étudiant·e en blocus</div>
+        <p class="use-desc">Imprime tes fiches de révision, tes formules clés, tes timelines. Colle-les partout dans ta chambre. Retiens 3× plus vite.</p>
+      </div>
+    </div>
+    <div class="use-card reveal" style="transition-delay:.1s">
+      <div class="use-emoji">✏️</div>
+      <div>
+        <div class="use-title">Fan de journaling</div>
+        <p class="use-desc">Imprime des photos, des citations, des stickers pour décorer ton bullet journal ou ton agenda. Sans papier photo cher.</p>
+      </div>
+    </div>
+    <div class="use-card reveal" style="transition-delay:.2s">
+      <div class="use-emoji">💼</div>
+      <div>
+        <div class="use-title">Pro du home office</div>
+        <p class="use-desc">Étiquettes, post-its de réunion, notes de rendez-vous. Imprime sur le bureau sans allumer ton PC.</p>
+      </div>
+    </div>
+    <div class="use-card reveal" style="transition-delay:.3s">
+      <div class="use-emoji">🎁</div>
+      <div>
+        <div class="use-title">Cadeau original</div>
+        <p class="use-desc">Un cadeau que personne n'a encore offert. Parfait pour un anniversaire, la fin des examens, ou Noël. Emballage inclus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-tag">Avis clients</div>
+    <div class="stars-display">
+      <span class="stars">★★★★★</span>
+      <span class="rating-num">4.8</span>
+      <span class="rating-count">/ 5 — 143 avis vérifiés</span>
+    </div>
+    <h2><em>Ils l'ont commandé.</em><br>Voilà ce qu'ils en pensent.</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Je l'ai acheté 2 semaines avant mes examens. Maintenant ma chambre est couverte de fiches et j'ai cartonné ma session. Meilleur investissement de l'année scolaire."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#2A6049">LP</div>
+        <div>
+          <div class="review-name">Laura P.</div>
+          <div class="review-meta">Étudiante en médecine · Louvain</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.1s">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"J'avais peur que ça soit compliqué à connecter, mais non — Bluetooth en 10 secondes et c'était parti. L'appli est super bien faite. Le papier imprime nickel."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#C25C2A">MV</div>
+        <div>
+          <div class="review-name">Maxime V.</div>
+          <div class="review-meta">Étudiant en droit · Gand</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal" style="transition-delay:.2s">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"L'imprimante est adorable, très légère. Je l'ai emmenée à la biblio pour imprimer mes résumés sur place. Le petit point négatif : le papier se consomme vite !"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:#7B4B9E">SD</div>
+        <div>
+          <div class="review-name">Sofia D.</div>
+          <div class="review-meta">Journaling addict · Bruxelles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs">
+  <div class="section-tag">Fiche technique</div>
+  <h2>Tout ce que tu<br><em>as besoin de savoir.</em></h2>
+
+  <div class="specs-grid">
+    <div class="spec-list reveal">
+      <div class="spec-row">
+        <span class="spec-key">Technologie</span>
+        <span class="spec-val">Thermique (sans encre)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Résolution</span>
+        <span class="spec-val">200 dpi</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Vitesse</span>
+        <span class="spec-val">10 mm/s</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Largeur papier</span>
+        <span class="spec-val">57 mm</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Batterie</span>
+        <span class="spec-val">1200 mAh (USB-C)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Bluetooth</span>
+        <span class="spec-val">4.0 — iOS & Android</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Poids</span>
+        <span class="spec-val">185 g</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Couleurs dispo</span>
+        <span class="spec-val">Blanc · Rose · Vert menthe</span>
+      </div>
+    </div>
+
+    <div class="box-contents reveal" style="transition-delay:.15s">
+      <div class="box-title">Dans la boîte 📦</div>
+      <div class="box-item"><span class="box-check">✓</span>Mini imprimante PocketPrint</div>
+      <div class="box-item"><span class="box-check">✓</span>1 rouleau de papier thermique (6m)</div>
+      <div class="box-item"><span class="box-check">✓</span>Câble de charge USB-C</div>
+      <div class="box-item"><span class="box-check">✓</span>Guide de démarrage rapide (FR)</div>
+      <div class="box-item"><span class="box-check">✓</span>Lien de téléchargement appli</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-header reveal">
+    <div class="section-tag">FAQ</div>
+    <h2>Les questions<br><em>qu'on nous pose.</em></h2>
+  </div>
+
+  <div class="faq-list" id="faqList">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Le papier se rachète facilement ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Oui ! Les rouleaux de papier thermique compatible (57mm) sont disponibles directement sur notre site dans la section "Recharges", mais aussi sur Amazon.be. Un rouleau standard de 6m suffit pour environ 80–100 impressions de notes normales. Le papier est livré sous 5–7 jours.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Compatible avec mon iPhone / Samsung ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Oui. L'appli PeriPage est disponible gratuitement sur l'App Store (iOS 11+) et le Google Play Store (Android 6+). Compatible avec tous les iPhones depuis l'iPhone 7, tous les Samsung Galaxy, Huawei, Xiaomi et la grande majorité des smartphones modernes.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Combien de temps dure la batterie ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">La batterie 1200 mAh permet d'imprimer entre 200 et 300 pages entre deux charges, selon la densité d'impression. Une charge complète via USB-C prend environ 2 heures. La batterie tient facilement une journée complète de révisions intensives.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Combien de temps pour la livraison en Belgique ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">La livraison en Belgique prend 7 à 10 jours ouvrables depuis notre entrepôt européen. Tu reçois un email de confirmation avec numéro de suivi dans les 24h après ta commande. La livraison est assurée par PostNL ou Bpost.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Et si je ne suis pas satisfait·e ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Pas de problème. Tu as 30 jours à partir de la réception pour nous retourner le produit, sans justification. On te rembourse intégralement dans les 5 jours ouvrables suivant la réception du retour. Conforme au droit belge de rétractation (14 jours légaux + notre extension commerciale à 30 jours).</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Est-ce que ça imprime des photos ?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Oui, mais en noir et blanc uniquement — la technologie thermique ne supporte pas la couleur. Les photos ressortent avec un rendu artistique, un peu comme des polaroïds en N&B. Parfait pour le journaling ou pour décorer ton espace de travail.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final">
+  <div class="section-tag">Commande maintenant</div>
+  <h2>Ton blocus mérite<br><em>mieux que Notion.</em></h2>
+  <p class="section-sub">Imprime, colle, révise. PocketPrint est livré en Belgique en 7–10 jours. Commande aujourd'hui, reçois-le avant les examens.</p>
+
+  <div class="cta-block reveal">
+    <a href="#" class="btn-primary" style="font-size:17px;padding:18px 40px" onclick="handleCheckout(event)">
+      Commander — €49,99
+      <span class="btn-arrow">→</span>
+    </a>
+    <div class="cta-price-line">
+      <span>💳 Paiement sécurisé</span>
+      <span>·</span>
+      <span>📦 Livraison Belgique incluse</span>
+      <span>·</span>
+      <span>🔄 30j satisfait ou remboursé</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:#fff;font-size:20px">Pocket<span style="color:#95D5B2">Print</span></a>
+      <p>L'imprimante de poche pour les vrais révisions. Livraison rapide en Belgique.</p>
+    </div>
+    <div>
+      <div style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Liens</div>
+      <div class="footer-links">
+        <a href="/mentions-legales.html" class="footer-link">Mentions légales</a>
+        <a href="/confidentialite.html" class="footer-link">Politique de confidentialité</a>
+        <a href="/cgv.html" class="footer-link">Conditions générales de vente</a>
+        <a href="/retours.html" class="footer-link">Politique de retours</a>
+        <a href="mailto:contact@pocketprint.be" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Paiements</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="legal-badge">Visa</span>
+        <span class="legal-badge">Mastercard</span>
+        <span class="legal-badge">Bancontact</span>
+        <span class="legal-badge">PayPal</span>
+      </div>
+      <div style="margin-top:16px;color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Livraison</div>
+      <div style="display:flex;gap:8px">
+        <span class="legal-badge">bpost</span>
+        <span class="legal-badge">PostNL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bot">
+    <span>© 2026 PocketPrint · Belgique · N° BCE : [À COMPLÉTER] · TVA : [Franchise TVA — art. 56bis CTVA]</span>
+    <div class="legal-badges">
+      <span class="legal-badge">🔒 SSL</span>
+      <span class="legal-badge">🇪🇺 RGPD</span>
+      <span class="legal-badge">🇧🇪 Droit belge</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-info">
+    <span class="sticky-name">PocketPrint — Mini Imprimante</span>
+    <span class="sticky-price">€49,99</span>
+  </div>
+  <button class="btn-sticky" onclick="handleCheckout(event)">Commander →</button>
+</div>
+
+<script>
+  // ── STRIPE CHECKOUT (Phase 3 — live) ──
+  let selectedColor = 'white';
+  let isLoading = false;
+
+  // Spinner CSS injecté dynamiquement
+  const spinStyle = document.createElement('style');
+  spinStyle.textContent = '@keyframes spin{to{transform:rotate(360deg)}}.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}';
+  document.head.appendChild(spinStyle);
+
+  async function handleCheckout(e) {
+    e.preventDefault();
+    if (isLoading) return;
+    isLoading = true;
+
+    const btns = document.querySelectorAll('.btn-primary, .btn-sticky');
+    btns.forEach(b => {
+      b._orig = b.innerHTML;
+      b.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px"><span class="spinner"></span>Chargement…</span>';
+      b.style.opacity = '0.7';
+      b.style.pointerEvents = 'none';
+    });
+
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ quantity: 1, color: selectedColor }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const { url } = await res.json();
+      if (url) { window.location.href = url; return; }
+      throw new Error('No URL in response');
+    } catch (err) {
+      console.error('Checkout:', err);
+      alert('Une erreur est survenue. Réessaie ou écris-nous à contact@pocketprint.be');
+      btns.forEach(b => { b.innerHTML = b._orig; b.style.opacity = ''; b.style.pointerEvents = ''; });
+      isLoading = false;
+    }
+  }
+
+  // ── STICKY BAR ──
+  const hero = document.getElementById('hero');
+  const stickyBar = document.getElementById('stickyBar');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      stickyBar.classList.toggle('visible', !e.isIntersecting);
+    });
+  }, { threshold: 0.1 });
+  io.observe(hero);
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObs.observe(el));
+
+  // ── FAQ ACCORDION ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
